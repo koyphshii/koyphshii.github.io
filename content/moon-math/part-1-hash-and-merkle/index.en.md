@@ -22,7 +22,7 @@ Understanding cryptographic commitment schemes, hiding vs preimage resistance, b
 {{< admonition type="info" title="Series Info" open="true" >}}
 - **Series**: Commitment Schemes (Part 1)
 - **Topics**: Hash Commitments, Hiding & Binding, Merkle Trees
-- **Exercises Repo**: [`koyphshii/commitment-schemes-lab`](https://github.com/koyphshii/commitment-schemes-lab)
+- **CTF Challenge**: [Karim](/posts/karim/) (a blockchain challenge i made about merkle tree commitments)
 {{< /admonition >}}
 
 ## What Is a Commitment Scheme?
@@ -151,4 +151,4 @@ Speaking in mathematical terms, Merkle trees offer $O(\log n)$ proof size and ve
 
 ---
 
-Next up in this series : **Part 2 - Pedersen Commitments** and **Part 3 - KZG Polynomial Commitments**, along with practical exercises in [`commitment-schemes-lab`](https://github.com/koyphshii/commitment-schemes-lab).
+Next up in this series : **Part 2 - Pedersen Commitments** and **Part 3 - KZG Polynomial Commitments**. You can also try the companion CTF challenge writeup: [Karim](/posts/karim/).

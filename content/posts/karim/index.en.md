@@ -25,6 +25,8 @@ a blockchain challenge i made about merkle tree commitments
 - **Category**: Blockchain
 {{< /admonition >}}
 
+if you want to try solving the challenge locally check : [koyphshii/commitment-schemes-lab](https://github.com/koyphshii/commitment-schemes-lab)
+
 <img src="karim-banner.webp" alt="Karim challenge" width="434" />
 
 NOTE : if you don't have experience with hash commitments check my article https://koyphshii.github.io/moon-math/part-1-hash-and-merkle/ or https://rareskills.io/post/pedersen-commitment by the goated rareskills book (start reading from the `Traditional commitments` title )

@@ -8,4 +8,5 @@ categories: ["Cryptography"]
 tags: ["zk", "cryptography", "bilinear-pairings", "commitments", "snarks"]
 layout: "challenge-series"
 series_section: "moon-math"
+pin: true
 ---

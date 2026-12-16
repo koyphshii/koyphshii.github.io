@@ -1,0 +1,80 @@
+{{- $params := .Scratch.Get "params" -}}
+{{- $offline := $params.offline -}}
+
+<meta name="description" content="{{ $params.description | default .Site.Params.description }}">
+
+{{- if ne $offline true -}}
+    {{- $og := partial "opengraph.html" . -}}
+    {{- $twitter := partial "twitter_cards.html" . -}}
+    {{- $image := "" -}}
+
+    {{- /* 1. Explicit per-page share preview: ogImage, images[0], or featuredImage */ -}}
+    {{- $candidate := "" -}}
+    {{- with .Params.ogImage | default .Params.ogimage -}}
+        {{- $candidate = . -}}
+    {{- else -}}
+        {{- with .Params.images -}}
+            {{- if gt (len .) 0 -}}
+                {{- $candidate = index . 0 -}}
+            {{- end -}}
+        {{- else -}}
+            {{- with .Params.featuredimage | default .Params.featuredImage -}}
+                {{- $candidate = . -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- if $candidate -}}
+        {{- with .Resources.Get $candidate -}}
+            {{- $image = .Permalink -}}
+        {{- else -}}
+            {{- with resources.Get $candidate -}}
+                {{- $image = .Permalink -}}
+            {{- else -}}
+                {{- $image = $candidate | absURL -}}
+            {{- end -}}
+        {{- end -}}
+    {{- else -}}
+        {{- /* 2. Auto-detect og-image.* or featured-image.* inside the page bundle */ -}}
+        {{- with .Resources.GetMatch "og-image*" -}}
+            {{- $image = .Permalink -}}
+        {{- else -}}
+            {{- with .Resources.GetMatch "featured-image*" -}}
+                {{- $processed := .Fit "1200x630 Lanczos" -}}
+                {{- $image = $processed.Permalink -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- if $image -}}
+        {{- if strings.Contains $og `property="og:image"` -}}
+            {{- $og = replaceRE `<meta property="og:image" content="[^"]*">` (printf `<meta property="og:image" content="%s">` $image) $og -}}
+        {{- else -}}
+            {{- $og = printf "%s\n<meta property=\"og:image\" content=\"%s\">" $og $image -}}
+        {{- end -}}
+        {{- if strings.Contains $twitter `name="twitter:image"` -}}
+            {{- $twitter = replaceRE `<meta name="twitter:image" content="[^"]*">` (printf `<meta name="twitter:image" content="%s">` $image) $twitter -}}
+        {{- else -}}
+            {{- $twitter = printf "%s\n<meta name=\"twitter:image\" content=\"%s\">" $twitter $image -}}
+        {{- end -}}
+        {{- if strings.Contains $twitter `name="twitter:card"` -}}
+            {{- $twitter = replaceRE `<meta name="twitter:card" content="[^"]*">` `<meta name="twitter:card" content="summary_large_image">` $twitter -}}
+        {{- else -}}
+            {{- $twitter = printf "%s\n<meta name=\"twitter:card\" content=\"summary_large_image\">" $twitter -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- $og | safeHTML -}}
+    {{- $twitter | safeHTML -}}
+{{- end -}}
+
+<meta name="application-name" content="{{ .Site.Params.app.title | default .Site.Title }}">
+<meta name="apple-mobile-web-app-title" content="{{ .Site.Params.app.title | default .Site.Title }}">
+
+{{- with .Site.Params.app.themeColor -}}
+    <meta name="theme-color" content="{{ . }}">
+{{- end -}}
+
+{{- with .Site.Params.app.tileColor -}}
+    <meta name="msapplication-TileColor" content="{{ . }}">
+{{- end -}}

@@ -4,7 +4,7 @@ date: 2026-12-15T14:30:00+01:00
 draft: false
 author: "Koyphshi"
 description: "a blockchain challenge i made about merkle tree commitments"
-ogImage: "karim-banner.webp"
+ogImage: "og-image.png"
 categories: ["Blockchain"]
 tags: ["merkle-tree", "commitments", "solidity", "evm", "ctf", "alphactf"]
 math: true

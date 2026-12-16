@@ -4,7 +4,7 @@ date: 2026-12-16T19:40:00+01:00
 draft: false
 author: "Koyphshi"
 description: "a blockchain challenge i made about pedersen commitments and lattices"
-ogImage: "blue-room-banner.webp"
+ogImage: "og-image.png"
 categories: ["Blockchain"]
 tags: ["pedersen", "commitments", "lattice-reduction", "solidity", "evm", "ctf", "alphactf"]
 math: true

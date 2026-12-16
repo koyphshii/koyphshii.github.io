@@ -1,5 +1,6 @@
 ---
 title: "Blue Room"
+aliases: ["/posts/blue-room/"]
 date: 2026-12-16T19:40:00+01:00
 draft: false
 author: "Koyphshi"

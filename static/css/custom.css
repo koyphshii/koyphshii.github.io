@@ -7,11 +7,11 @@
   --accent-soft-hover: rgba(212, 180, 117, 0.2);
   --accent-glow: rgba(212, 180, 117, 0.25);
 
-  /* Warm espresso-charcoal glass surfaces (82% opacity for crisp readability) */
+  /* Warm espresso-charcoal glass surfaces (high opacity for crisp readability) */
   --bg-base: #131210;
-  --bg-glass: rgba(18, 17, 15, 0.82);
-  --bg-glass-strong: rgba(16, 15, 13, 0.88);
-  --bg-glass-light: rgba(22, 20, 17, 0.78);
+  --bg-glass: rgba(18, 17, 15, 0.92);
+  --bg-glass-strong: rgba(16, 15, 13, 0.94);
+  --bg-glass-light: rgba(20, 19, 16, 0.88);
   --bg-code: #11100e;
   --bg-code-header: #171512;
 
@@ -36,13 +36,38 @@ html {
 
 body {
   background-color: var(--bg-base) !important;
-  background-image: url('/images/bg.webp') !important;
+  background-image: linear-gradient(rgba(13, 12, 10, 0.50), rgba(13, 12, 10, 0.58)), url('/images/bg.webp') !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
   background-position: center center !important;
   background-size: cover !important;
   color: var(--text-primary) !important;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Compact About page header */
+.about-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-hero img {
+  width: 170px !important;
+  height: 170px !important;
+  object-fit: cover;
+  border-radius: 14px;
+  border: var(--border-accent);
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .about-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 #wrap,

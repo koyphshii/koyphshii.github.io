@@ -24,6 +24,7 @@ a crypto challenge i made about singular curve point counting and quadratic resi
 - **Event**: AlphaCTF 2k26
 - **Challenge**: 1-2-Switch
 - **Category**: Cryptography
+- **Source**: [hxuu/alphactf26-challenges (crypto/1-2-switch)](https://github.com/hxuu/alphactf26-challenges/tree/main/crypto/1-2-switch)
 {{< /admonition >}}
 
 <img src="1-2-switch-banner.webp" alt="1-2-Switch challenge" width="424" />
@@ -57,50 +58,34 @@ figuring out that exact error term $t$ for a 256-bit prime is the hard part of e
 
 ## The Challenge
 
-now let's look at `chall.sage`:
+we are given [`chall.sage`](https://github.com/hxuu/alphactf26-challenges/blob/main/crypto/1-2-switch/dist/chall.sage) and [`output.txt`](https://github.com/hxuu/alphactf26-challenges/blob/main/crypto/1-2-switch/dist/output.txt).
+
+first, the script picks a 256-bit prime $p$ and generates 16 polynomials over $\mathbb{F}_p[x]$:
 
 ```python
-from Crypto.Cipher import AES
-from Crypto.Util.Padding import pad
-from hashlib import sha256
-import os
-
-FLAG = os.getenv("FLAG", "Alphactf{DUMMY}").encode()
-
-p = random_prime(2^256, lbound=2^255)
-F = GF(p)
-R.<x> = F[]
-
-fs = []
-orders = []
-
 for _ in range(16):
     s = F.random_element()
     rho = Set(F.random_element() for _ in range(20))
     g = prod(x - r for r in rho)
     f = g^2 * (x + s)
 
-    # The "curve": every pair (X, Y) with X, Y in F_p and Y^2 = f(X).
-    # N is how many such pairs exist.
     N = len([(X, Y) for X in F for Y in F if Y^2 == f(X)])
     fs.append(f.list())
     orders.append(N)
-
-key = sha256(",".join(map(str, orders)).encode()).digest()
-ct = AES.new(key, AES.MODE_ECB).encrypt(pad(FLAG, 16))
-
-print(f"p = {p}")
-print(f"fs = {fs}")
-print(f"ct = '{ct.hex()}'")
 ```
 
-we are given a 256-bit prime $p$, 16 polynomials $f \in \mathbb{F}_p[x]$ of degree 41, and an AES ciphertext whose key is `sha256(",".join(map(str, orders)))`.
-
-each polynomial has the form:
+each polynomial has degree 41 and the exact form:
 
 $$f(x) = g(x)^2 \cdot (x + s), \qquad g(x) = \prod_{r \in \rho} (x - r)$$
 
 where $|\rho| = 20$.
+
+then all 16 point counts `orders` are hashed together to build the AES key that encrypts the flag:
+
+```python
+key = sha256(",".join(map(str, orders)).encode()).digest()
+ct = AES.new(key, AES.MODE_ECB).encrypt(pad(FLAG, 16))
+```
 
 we can't brute force $p \approx 2^{256}$, and we can't call `E.order()` because this is a degree-41 singular curve, not an elliptic curve.
 
@@ -167,22 +152,9 @@ quick sanity check on a tiny prime $p = 7$, $s = 1$, $\rho = \{0, 2\}$ (squares 
 
 ## Solve Script
 
+the core loop (full script in [`solution/solve.sage`](https://github.com/hxuu/alphactf26-challenges/blob/main/crypto/1-2-switch/solution/solve.sage)):
+
 ```python
-from Crypto.Cipher import AES
-from Crypto.Util.Padding import unpad
-from hashlib import sha256
-from pathlib import Path
-
-out_path = Path("dist/output.txt") if Path("dist/output.txt").exists() else Path("output.txt")
-ns = {}
-exec(out_path.read_text(), ns)
-p = ns["p"]
-fs = ns["fs"]
-ct_hex = ns["ct"]
-
-F = GF(p)
-R.<x> = F[]
-
 orders = []
 for coeffs in fs:
     f = R(coeffs)

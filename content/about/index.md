@@ -24,7 +24,7 @@ images: ["/images/og-about.webp"]
 
 ### Recent Authored Challenges
 
-- **AlphaCTF 2026:** [Karim](/posts/karim/) (salted Merkle tree commitments), [Blue Room](/posts/blueroom/) (Pedersen commitments and lattice reduction), and `1-2-switch`
+- **AlphaCTF 2026:** [Karim](/posts/karim/) (salted Merkle tree commitments), [Blue Room](/posts/blueroom/) (Pedersen commitments and lattice reduction), and [1-2-Switch](/posts/1-2-switch/) (singular curve point counting)
 - **IngeHack 2026:** [dabidobi](https://github.com/koyphshii/my-poor-ctf-challenges/tree/main/IngeHack2k26/dabidobi) (related RSA moduli and rotated vectors), [rot13](https://github.com/koyphshii/my-poor-ctf-challenges/tree/main/IngeHack2k26/rot13) (LCG + small-scalar commitment recovery), and [ride](https://github.com/koyphshii/my-poor-ctf-challenges/tree/main/IngeHack2k26/ride) (Solidity/EVM)
 - **Mini-IngeHack:** [Zeus](/posts/zeus/) (underconstrained R1CS hash circuit), [BBLS](/posts/bbls/) and [BBLSv2](/posts/bblsv2/) (BLS bilinear pairing attacks)
 

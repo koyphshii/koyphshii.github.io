@@ -49,6 +49,8 @@ the reason the 50/50 count breaks is that the map $X \mapsto X^3 + aX + b$ is a 
 - as you plug in all $p$ values of $X$, some outputs $v \in \mathbb{F}_p$ get hit **2 or 3 times** (different $X$'s collide onto the same $v$)
 - because of those collisions, other values in $\mathbb{F}_p$ get **skipped completely** and never show up
 
+![Why X^3 + aX + b breaks the 50/50 split](cubic-map.webp)
+
 so the multiset of outputs $\{X^3 + aX + b : X \in \mathbb{F}_p\}$ is not evenly split between squares and non-squares. maybe it hits a few extra squares and skips a few non-squares, or the other way around. that imbalance shifts the real count $N$ away from $p$ by some error term $t$ (Hasse's theorem bounds it to $|t| \le 2\sqrt{p}$).
 
 figuring out that exact error term $t$ for a 256-bit prime is the hard part of elliptic curve point counting, which is why we need Schoof's algorithm (what Sage runs when you call `E.order()`).

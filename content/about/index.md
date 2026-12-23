@@ -10,18 +10,17 @@ images: ["/images/og-about.webp"]
   <img src="featured-image.webp" alt="Koyphshi Avatar" />
   <div>
     <h2 style="margin-top:0;">Hello ^-^</h2>
-    <p>i'm a 4th-year cs student at ESI Sidi Bel Abbes, mostly into applied cryptography, smart contract security, and zero-knowledge proofs.</p>
-    <p style="margin-bottom:0;">here in this blog you can find some challenges i enjoyed solving & authoring, personal notes on crypto/evm related stuff, and maybe some small achievements :&gt;&gt;</p>
+    <p>here in this blog you can find some challenges i enjoyed solving &amp; authoring, personal notes on crypto/evm related stuff, and maybe some small achievements :&gt;&gt;</p>
+    <p style="margin-bottom:0;">and btw i am always looking for an internship <img src="chibi-please.png" alt="please" style="height:2em;width:auto;vertical-align:middle;display:inline;margin:0 0 0 4px;border:none;box-shadow:none;" /></p>
   </div>
 </div>
 
 ### Some CTF Results
 
-- **BSides Algiers CTF:** 1st overall (2026, onsite, non-AI) and 1st place (2025, all crypto solved)
-- **BlackHat MEA CTF:** Finalist
+- **BSides Algiers CTF:** 1st (2026, onsite, non-AI) and 1st place (2025, onsite)
 - **CryptoHack:** 1st in Algeria (since 2024)
-- **TryHackMe Hackfinity Battle 2025:** 4th / 4,356 teams worldwide
-- **Other:** Hackini CTF (1st), Fennec CTF (2nd), IngeHack CTF 2025 (3rd), CTFtime 2024 (4th national), IngeCode (3rd)
+- **TryHackMe Hackfinity Battle 2025:** 4th place worldwide (we got some cute vouchers like <img src="thm-hoodie.png" alt="TryHackMe hoodie" style="height:2em;width:auto;vertical-align:middle;display:inline;margin:0 2px;border:none;box-shadow:none;" />)
+- **Other:** BlackHat MEA CTF (finalist, 30th place in quals), Hackini CTF (1st), Fennec CTF (2nd), IngeHack CTF 2025 (3rd), CTFtime 2024 (4th national), IngeCode (3rd)
 
 ### Recent Authored Challenges
 

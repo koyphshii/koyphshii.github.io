@@ -111,7 +111,7 @@ let $Y' = Y / g(X)$. for every $X$ where $g(X) \neq 0$, counting $Y$ on our curv
 
 $$(Y')^2 = X + s$$
 
-unlike the cubic $X^3 + aX + b$ on an elliptic curve, the map $X \mapsto X + s$ is **linear**, which means it's a bijection on $\mathbb{F}_p$: no collisions, no skipped values, every element of $\mathbb{F}_p$ shows up **exactly once** <img src="saber.webp" alt="saber" width="34" style="display:inline;vertical-align:middle;" />
+unlike the cubic $X^3 + aX + b$ on an elliptic curve, the map $X \mapsto X + s$ is **linear**, which means it's a bijection on $\mathbb{F}_p$: no collisions or skipped values. every element of $\mathbb{F}_p$ shows up **exactly once** <img src="saber.webp" alt="saber" width="34" style="display:inline;vertical-align:middle;" />
 
 so the 50/50 split is no longer an approximation, it's **exact**:
 
@@ -143,7 +143,7 @@ using the Legendre symbol $\left(\frac{r + s}{p}\right) \in \{+1, -1\}$:
 
 $$N = p - \sum_{r \in \rho} \left(\frac{r + s}{p}\right)$$
 
-<img src="cc.webp" alt="cc" width="189" />
+this is the general formula you need to extract to solve the challenge (fun fact: some teams tried to cheat with AI, couldn't explain this formula, and ended up getting banned <img src="cc.webp" alt="cc" width="28" style="display:inline;vertical-align:middle;" />)
 
 quick sanity check on a tiny prime $p = 7$, $s = 1$, $\rho = \{0, 2\}$ (squares mod 7 are $\{1, 2, 4\}$):
 - at $r = 0$: $r + s = 1$ (square) $\implies$ parabola had 2 points, curve has 1 $\implies -1$

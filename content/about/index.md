@@ -11,7 +11,7 @@ images: ["/images/og-about.webp"]
   <div>
     <h2 style="margin-top:0;">Hello ^-^</h2>
     <p>i'm a 4th-year cs student at ESI Sidi Bel Abbes, mostly into applied cryptography, smart contract security, and zero-knowledge proofs.</p>
-    <p style="margin-bottom:0;">i play CTFs, author crypto and EVM challenges, and post writeups here when something is worth sharing.</p>
+    <p style="margin-bottom:0;">here in this blog you can find some challenges i enjoyed solving & authoring, personal notes on crypto/evm related stuff, and maybe some small achievements :&gt;&gt;</p>
   </div>
 </div>
 
